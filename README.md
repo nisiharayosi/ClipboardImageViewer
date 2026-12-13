@@ -51,7 +51,7 @@ Visual Studio CodeとC# Dev Kit拡張機能を利用した C# / .NET 10 / Window
 リポジトリをクローンします。
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/ClipboardImageViewer.git
+git clone https://github.com/nisiharayosi/ClipboardImageViewer.git
 cd ClipboardImageViewer
 ```
 
@@ -61,10 +61,25 @@ cd ClipboardImageViewer
 dotnet restore
 ```
 
+＊ここで「error NU1100」が出力される場合は内部パッケージに必要なNuGetソースが不足しているため以下を実行して追加、確認してください。
+
+```bash
+dotnet nuget add source https://api.nuget.org/v3/index.json -n nuget.org
+dotnet nuget list source
+```
+
 Releaseビルドを実行します。
 
 ```bash
 dotnet build -c Release
+```
+
+### ＊Self-contained / Single-fileでReleaseビルドを実行する場合は以下の手順
+
+Windows x64向けのSelf-contained / Single-fileでReleaseビルドを実行する。
+
+```bash
+dotnet publish -c Release -r win-x64 --self-contained true
 ```
 
 ## 実行方法
@@ -77,6 +92,14 @@ dotnet run
 
 ```text
 bin/Release/net10.0-windows/ClipboardImageViewer.exe
+```
+
+### ＊Self-contained / Single-fileでReleaseビルドした場合のディレクトリは以下になります
+
+Self-contained / Single-fileビルド後の実行ファイル：
+
+```text
+bin/Release/net10.0-windows/win-x64/publish/
 ```
 
 ## 操作方法
@@ -117,9 +140,7 @@ ClipboardImageViewer/
 ├── README.md
 ├── .gitignore
 └── bin
-    ├── ClipboardImageViewer.exe
-    ├── ClipboardImageViewer.dll
-    └── ClipboardImageViewer.runtimeconfig.json
+    └── ClipboardImageViewer.exe
 ```
 
 ## 使用技術
