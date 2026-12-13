@@ -138,9 +138,7 @@ ClipboardImageViewer/
 ├── ClipboardImageViewer.csproj
 ├── Program.cs
 ├── README.md
-├── .gitignore
-└── bin
-    └── ClipboardImageViewer.exe
+└── .gitignore
 ```
 
 ## 使用技術
