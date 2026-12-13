@@ -12,9 +12,16 @@
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>
     <PublishSingleFile>true</PublishSingleFile>
-
-    <!-- ネイティブライブラリもEXEに格納する -->
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+
+    <!-- 軽量化設定 -->
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <PublishReadyToRun>false</PublishReadyToRun>
+
+    <!-- デバッグ情報を除外 -->
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+
   </PropertyGroup>
 
 </Project>
